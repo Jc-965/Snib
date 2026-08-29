@@ -7,6 +7,9 @@ import { codeCandidates, linkCandidates } from './extract/candidates.js'
 import { scoreCodes, scoreLinks } from './extract/score.js'
 
 export type * from './model/index.js'
+export type * from './ports/index.js'
+export { createEngine } from './engine.js'
+export type { Engine, EnginePorts } from './engine.js'
 export { defaultConfig } from './extract/config.js'
 export type { ExtractionConfig } from './extract/config.js'
 
