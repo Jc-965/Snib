@@ -30,7 +30,8 @@ Email only. Snib does not read text messages, WhatsApp, or any other channel. Ap
 
 ## Status
 
-Planning. No code yet. Start with the documents below, in this order:
+Phase 0, the extraction spike. The core pipeline and its corpus tests exist,
+and the spike CLI is ready for a live IMAP run. Start with the documents below:
 
 | Document | What it covers |
 |---|---|
