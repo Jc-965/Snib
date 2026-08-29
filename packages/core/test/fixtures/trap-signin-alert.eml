@@ -1,0 +1,9 @@
+From: Google <no-reply@accounts.google.com>
+To: user@example.com
+Subject: New sign-in on Chrome on Mac
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <trap-signin-alert.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>We noticed a new sign-in to your Google Account on a Mac device. If this was you, no action is needed.</p><a href="https://myaccount.google.com/notifications">Check activity</a></body></html>

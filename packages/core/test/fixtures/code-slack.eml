@@ -1,0 +1,23 @@
+From: Slack <no-reply@slack.com>
+To: user@example.com
+Subject: Slack confirmation code
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-slack.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="snib-fixture-boundary"
+
+--snib-fixture-boundary
+Content-Type: text/plain; charset=utf-8
+
+Confirm your email address
+
+Your confirmation code is below.
+
+715-830
+
+Enter it in your open browser window.
+--snib-fixture-boundary
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Your confirmation code is below.</p><h1>715-830</h1><p>Enter it in your open browser window.</p></body></html>
+--snib-fixture-boundary--

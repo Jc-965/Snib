@@ -1,0 +1,13 @@
+From: Amazon <account-update@amazon.com>
+To: user@example.com
+Subject: amazon.com: Sign-in attempt
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-amazon.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Someone is trying to sign in to your account.
+
+Your one-time password: 660254
+
+If this was you, enter the OTP to complete sign-in.

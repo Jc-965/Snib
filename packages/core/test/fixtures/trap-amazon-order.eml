@@ -1,0 +1,15 @@
+From: Amazon <auto-confirm@amazon.com>
+To: user@example.com
+Subject: Your Amazon.com order #112-4029385-7830164
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <trap-amazon-order.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Thanks for your order.
+
+Order #112-4029385-7830164
+Total: $42.18
+Arriving: Tuesday
+
+View or manage your order in Your Orders.

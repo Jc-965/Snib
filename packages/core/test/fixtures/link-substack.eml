@@ -1,0 +1,9 @@
+From: Substack <no-reply@substack.com>
+To: user@example.com
+Subject: Your sign-in link
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <link-substack.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Here is your sign-in link. It expires in 20 minutes.</p><a href="https://substack.com/sign-in?token=Qw72xLNak3">Sign in to Substack</a><p><a href="https://substack.com/about">About Substack</a></p></body></html>

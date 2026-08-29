@@ -1,0 +1,11 @@
+From: Bank of America <onlinebanking@ealerts.bankofamerica.com>
+To: user@example.com
+Subject: Your authorization code
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-bank.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+For your security, enter this authorization code to verify your identity: 227 519
+
+This code is valid for 10 minutes.

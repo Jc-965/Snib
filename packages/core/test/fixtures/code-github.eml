@@ -1,0 +1,23 @@
+From: GitHub <noreply@github.com>
+To: user@example.com
+Subject: [GitHub] Please verify your device
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-github.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="snib-fixture-boundary"
+
+--snib-fixture-boundary
+Content-Type: text/plain; charset=utf-8
+
+Hey user,
+
+A sign in attempt requires further verification. Enter the following verification code on GitHub.
+
+Verification code: 481952
+
+If you did not attempt to sign in, change your password.
+--snib-fixture-boundary
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>A sign in attempt requires further verification.</p><h2 style="font-size:32px">481952</h2><p>If you did not attempt to sign in, change your password.</p></body></html>
+--snib-fixture-boundary--

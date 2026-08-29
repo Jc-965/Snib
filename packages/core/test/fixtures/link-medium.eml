@@ -1,0 +1,9 @@
+From: Medium <noreply@medium.com>
+To: user@example.com
+Subject: Sign in to Medium
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <link-medium.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Click here to complete your sign in:</p><a href="https://medium.com/m/callback/email?token=9fQzLw82Ak">Sign in to Medium</a><p><a href="https://medium.com/policy/privacy">Privacy policy</a></p></body></html>

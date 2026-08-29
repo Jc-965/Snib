@@ -1,0 +1,13 @@
+From: Acme Billing <billing@acme.example.com>
+To: user@example.com
+Subject: Invoice #48291 is due
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <trap-invoice.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Invoice #48291
+Total due: $1,250.00
+Due date: September 15, 2026
+
+Pay online or reply to this email with questions.

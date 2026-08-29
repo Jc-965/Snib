@@ -1,0 +1,14 @@
+From: Warby Parker <orders@warbyparker.com>
+To: user@example.com
+Subject: Confirm your shipping address
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <trap-zip-address.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Before we ship, please confirm your shipping address:
+
+5000 Forbes Ave
+Pittsburgh, PA 15213
+
+If anything looks wrong, update it within 24 hours.

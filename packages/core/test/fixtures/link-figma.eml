@@ -1,0 +1,9 @@
+From: Figma <no-reply@figma.com>
+To: user@example.com
+Subject: Log in to Figma
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <link-figma.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Click the link below to log in instantly:</p><a href="https://www.figma.com/magic-link/verify?token=zpQL29fXka">Log in to Figma</a></body></html>

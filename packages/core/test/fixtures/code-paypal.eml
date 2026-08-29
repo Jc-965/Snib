@@ -1,0 +1,9 @@
+From: PayPal <service@paypal.com>
+To: user@example.com
+Subject: Confirm your PayPal login
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-paypal.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Use this security code to log in:</p><h2>552901</h2><p>The code expires in 5 minutes.</p></body></html>

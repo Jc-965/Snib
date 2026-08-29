@@ -1,0 +1,9 @@
+From: Slack <no-reply@slack.com>
+To: user@example.com
+Subject: Sign in to Slack
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <link-slack.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Click the button below to sign in to your workspace.</p><a href="https://myteam.slack.com/ssb/signin?t=vXk29QpLmZ">Sign in to Slack</a><p>This link expires in one hour.</p></body></html>

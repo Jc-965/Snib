@@ -1,0 +1,9 @@
+From: Pocketapp <no-reply@auth.pocketapp.io>
+To: user@example.com
+Subject: Your login link for Pocketapp
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <link-pocketapp.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Welcome back! Click to verify your email and log in.</p><a href="https://auth.pocketapp.io/passwordless/verify_redirect?code=jQx82LkfpQ">Verify and log in</a></body></html>

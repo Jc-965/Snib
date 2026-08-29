@@ -1,0 +1,13 @@
+From: GitHub <notifications@github.com>
+To: user@example.com
+Subject: Re: [acme/widgets] Button misaligned (#4821)
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <trap-github-issue.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+jdoe commented on issue #4821:
+
+Looks fixed on main after merging PR #4830. Closing.
+
+Reply to this email directly or view it on GitHub.

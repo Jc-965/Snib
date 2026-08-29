@@ -1,0 +1,11 @@
+From: Acme via Twilio <noreply@verify.twilio.com>
+To: user@example.com
+Subject: Your Acme verification code
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-twilio.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Your Acme verification code is: 8402
+
+Do not share this code.

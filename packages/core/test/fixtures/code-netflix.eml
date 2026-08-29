@@ -1,0 +1,9 @@
+From: Netflix <info@account.netflix.com>
+To: user@example.com
+Subject: Your Netflix sign-in code
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <code-netflix.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Enter this sign-in code:</p><h2>573920</h2><p>It expires in 15 minutes.</p></body></html>

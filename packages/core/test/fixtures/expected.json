@@ -1,0 +1,158 @@
+{
+  "code-github.eml": {
+    "kind": "code",
+    "value": "481952"
+  },
+  "code-google.eml": {
+    "kind": "code",
+    "value": "G-482913"
+  },
+  "code-slack.eml": {
+    "kind": "code",
+    "value": "715830"
+  },
+  "code-discord.eml": {
+    "kind": "code",
+    "value": "902184"
+  },
+  "code-stripe.eml": {
+    "kind": "code",
+    "value": "337014"
+  },
+  "code-amazon.eml": {
+    "kind": "code",
+    "value": "660254"
+  },
+  "code-apple.eml": {
+    "kind": "code",
+    "value": "118203"
+  },
+  "code-microsoft.eml": {
+    "kind": "code",
+    "value": "4829106"
+  },
+  "code-linkedin.eml": {
+    "kind": "code",
+    "value": "118427"
+  },
+  "code-paypal.eml": {
+    "kind": "code",
+    "value": "552901"
+  },
+  "code-twilio.eml": {
+    "kind": "code",
+    "value": "8402"
+  },
+  "code-epicgames.eml": {
+    "kind": "code",
+    "value": "594113"
+  },
+  "code-coinbase.eml": {
+    "kind": "code",
+    "value": "1948275"
+  },
+  "code-openai.eml": {
+    "kind": "code",
+    "value": "730264"
+  },
+  "code-bank.eml": {
+    "kind": "code",
+    "value": "227519"
+  },
+  "code-doordash.eml": {
+    "kind": "code",
+    "value": "7093"
+  },
+  "code-airbnb.eml": {
+    "kind": "code",
+    "value": "664208"
+  },
+  "code-steam.eml": {
+    "kind": "code",
+    "value": "J2K9F"
+  },
+  "code-dropbox.eml": {
+    "kind": "code",
+    "value": "308471"
+  },
+  "code-notion-both.eml": {
+    "kind": "code",
+    "value": "941736"
+  },
+  "code-zoom.eml": {
+    "kind": "code",
+    "value": "118650"
+  },
+  "code-instagram.eml": {
+    "kind": "code",
+    "value": "284915"
+  },
+  "code-taobao.eml": {
+    "kind": "code",
+    "value": "634208"
+  },
+  "code-shopify.eml": {
+    "kind": "code",
+    "value": "786302"
+  },
+  "code-uber.eml": {
+    "kind": "code",
+    "value": "2957"
+  },
+  "code-netflix.eml": {
+    "kind": "code",
+    "value": "573920"
+  },
+  "link-slack.eml": {
+    "kind": "magic-link",
+    "url": "https://myteam.slack.com/ssb/signin?t=vXk29QpLmZ"
+  },
+  "link-medium.eml": {
+    "kind": "magic-link",
+    "url": "https://medium.com/m/callback/email?token=9fQzLw82Ak"
+  },
+  "link-notion.eml": {
+    "kind": "magic-link",
+    "url": "https://www.notion.so/loginwithemail?token=xkQ83LmNfw"
+  },
+  "link-substack.eml": {
+    "kind": "magic-link",
+    "url": "https://substack.com/sign-in?token=Qw72xLNak3"
+  },
+  "link-pocketapp.eml": {
+    "kind": "magic-link",
+    "url": "https://auth.pocketapp.io/passwordless/verify_redirect?code=jQx82LkfpQ"
+  },
+  "link-figma.eml": {
+    "kind": "magic-link",
+    "url": "https://www.figma.com/magic-link/verify?token=zpQL29fXka"
+  },
+  "link-supabase.eml": {
+    "kind": "magic-link",
+    "url": "https://kqzr.supabase.co/auth/v1/verify?token=pkce_84LqXz&type=magiclink"
+  },
+  "link-linear.eml": {
+    "kind": "magic-link",
+    "url": "https://linear.app/auth/email/callback?token=xLm93QkfpA"
+  },
+  "trap-amazon-order.eml": null,
+  "trap-ups.eml": null,
+  "trap-usps.eml": null,
+  "trap-newsletter-signin-footer.eml": null,
+  "trap-bank-balance.eml": null,
+  "trap-flight.eml": null,
+  "trap-promo.eml": null,
+  "trap-invoice.eml": null,
+  "trap-password-changed.eml": null,
+  "trap-signin-alert.eml": null,
+  "trap-github-issue.eml": null,
+  "trap-utility-bill.eml": null,
+  "trap-school-phone.eml": null,
+  "trap-zip-address.eml": null,
+  "trap-two-refs.eml": null,
+  "trap-zoom-invite.eml": null,
+  "trap-sale.eml": null,
+  "trap-stats.eml": null,
+  "trap-old-code.eml": null,
+  "trap-calendar.eml": null
+}

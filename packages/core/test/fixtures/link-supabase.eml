@@ -1,0 +1,9 @@
+From: Acme App <auth@mail.acmeapp.dev>
+To: user@example.com
+Subject: Your magic link
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <link-supabase.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Follow this link to sign in to Acme App:</p><a href="https://kqzr.supabase.co/auth/v1/verify?token=pkce_84LqXz&type=magiclink">Sign in to Acme</a></body></html>

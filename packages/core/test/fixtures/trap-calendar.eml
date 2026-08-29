@@ -1,0 +1,12 @@
+From: Calendar <calendar-notification@google.com>
+To: user@example.com
+Subject: Reminder: Security review at 2:00 PM
+Date: Fri, 28 Aug 2026 19:00:00 -0700
+Message-ID: <trap-calendar.eml@fixtures.snib>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Reminder: Security review today at 2:00 PM in room 4218.
+
+Organizer: Priya Patel
+Agenda: quarterly login flow audit, action items from meeting 20260814.
