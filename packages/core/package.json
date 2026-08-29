@@ -1,0 +1,17 @@
+{
+  "name": "@snib/core",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "main": "src/index.ts",
+  "scripts": {
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@types/mailparser": "^3.4.4",
+    "@types/node": "^22.5.0",
+    "mailparser": "^3.7.0",
+    "typescript": "^5.6.0",
+    "vitest": "^3.0.0"
+  }
+}
