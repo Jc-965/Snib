@@ -1,0 +1,12 @@
+{
+  "name": "@snib/notify-smoke",
+  "version": "0.0.1",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "start": "env -u ELECTRON_RUN_AS_NODE electron ."
+  },
+  "devDependencies": {
+    "electron": "^32.0.0"
+  }
+}
