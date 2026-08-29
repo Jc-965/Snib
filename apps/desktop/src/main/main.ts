@@ -21,16 +21,15 @@ let settingsWindow: BrowserWindow | null = null
 let engine: Engine | null = null
 let status: MailStatus | 'off' = 'off'
 
-const TITLE: Record<MailStatus | 'off', string> = {
-  connected: '✉',
-  reconnecting: '✉⋯',
-  error: '✉!',
-  off: '✉?',
+function trayIcon(state: MailStatus | 'off'): Electron.NativeImage {
+  return nativeImage.createFromPath(
+    join(__dirname, `../src/renderer/assets/tray/snib-${state}Template.png`),
+  )
 }
 
 function setStatus(next: MailStatus | 'off'): void {
   status = next
-  tray?.setTitle(TITLE[next])
+  tray?.setImage(trayIcon(next))
   tray?.setContextMenu(buildMenu())
   settingsWindow?.webContents.send('status', next)
 }
@@ -65,16 +64,22 @@ function openSettings(): void {
     return
   }
   settingsWindow = new BrowserWindow({
-    width: 420,
-    height: 500,
+    width: 400,
+    height: 560,
     resizable: false,
-    title: 'Snib Settings',
+    title: 'Snib',
+    show: false,
+    titleBarStyle: 'hiddenInset',
+    vibrancy: 'under-window',
+    visualEffectState: 'active',
+    backgroundColor: '#00000000',
     webPreferences: {
       preload: join(__dirname, 'preload.cjs'),
       contextIsolation: true,
       nodeIntegration: false,
     },
   })
+  settingsWindow.once('ready-to-show', () => settingsWindow?.show())
   void settingsWindow.loadFile(join(__dirname, '../src/renderer/settings.html'))
   settingsWindow.on('closed', () => {
     settingsWindow = null
@@ -126,6 +131,10 @@ async function startWatching(): Promise<void> {
 }
 
 function registerIpc(): void {
+  // Fixed destination on purpose: the renderer can never open arbitrary URLs.
+  ipcMain.on('open:app-passwords', () => {
+    void shell.openExternal('https://myaccount.google.com/apppasswords')
+  })
   ipcMain.handle('config:get', () => {
     const config = loadConfig()
     return {
@@ -160,7 +169,7 @@ app.setName('Snib')
 void app.whenReady().then(async () => {
   app.dock?.hide() // tray-only: no dock icon
   registerIpc()
-  tray = new Tray(nativeImage.createEmpty())
+  tray = new Tray(trayIcon('off'))
   tray.setToolTip('Snib')
   setStatus('off')
   await startWatching()

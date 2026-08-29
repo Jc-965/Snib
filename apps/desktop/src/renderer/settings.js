@@ -10,7 +10,8 @@ const LABELS = {
 }
 
 function showStatus(status) {
-  $('status').textContent = LABELS[status] ?? status
+  document.body.dataset.status = status
+  $('status-label').textContent = LABELS[status] ?? status
 }
 
 async function init() {
@@ -18,13 +19,15 @@ async function init() {
   $('address').value = config.address
   $('host').value = config.host
   $('mailbox').value = config.mailbox
-  if (config.hasPassword) $('password').placeholder = 'saved (leave blank to keep)'
+  if (config.hasPassword) $('password').placeholder = 'saved · leave blank to keep'
   showStatus(config.status)
   window.snib.onStatus(showStatus)
 }
 
-$('save').addEventListener('click', async () => {
-  $('save').disabled = true
+async function save() {
+  const button = $('save')
+  button.disabled = true
+  button.textContent = 'Connecting…'
   showStatus('reconnecting')
   await window.snib.saveConfig({
     address: $('address').value,
@@ -33,7 +36,15 @@ $('save').addEventListener('click', async () => {
     mailbox: $('mailbox').value,
   })
   $('password').value = ''
-  $('save').disabled = false
+  $('password').placeholder = 'saved · leave blank to keep'
+  button.disabled = false
+  button.textContent = 'Save and start watching'
+}
+
+$('save').addEventListener('click', save)
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Enter' && !$('save').disabled) void save()
 })
+$('help-link').addEventListener('click', () => window.snib.openAppPasswords())
 
 init()

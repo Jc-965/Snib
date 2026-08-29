@@ -2,64 +2,244 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'" />
-  <title>Snib Settings</title>
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'; font-src 'self'" />
+  <title>Snib</title>
   <style>
-    :root { color-scheme: light dark; }
+    @font-face {
+      font-family: 'Schibsted Grotesk';
+      src: url('assets/fonts/SchibstedGrotesk.woff2') format('woff2');
+      font-weight: 400 900;
+      font-display: block;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      src: url('assets/fonts/JetBrainsMono.woff2') format('woff2');
+      font-weight: 400;
+      font-display: block;
+    }
+
+    :root {
+      --bg: rgba(19, 19, 24, 0.86);
+      --panel: rgba(255, 255, 255, 0.045);
+      --hairline: rgba(255, 255, 255, 0.09);
+      --text: #ececf1;
+      --text-2: #a9a9b6;
+      --brass: #e3a857;
+      --brass-deep: #c98f3f;
+      --brass-ink: #221604;
+      --error: #f2857a;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
     body {
-      font-family: -apple-system, system-ui, sans-serif;
-      margin: 0; padding: 24px 28px;
+      margin: 0;
+      font-family: 'Schibsted Grotesk', -apple-system, sans-serif;
       font-size: 13px;
+      letter-spacing: -0.01em;
+      color: var(--text);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+      caret-color: var(--brass);
     }
-    h1 { font-size: 16px; margin: 0 0 4px; }
-    p.hint { margin: 0 0 18px; opacity: 0.65; line-height: 1.45; }
-    label { display: block; margin: 12px 0 4px; font-weight: 600; }
+    ::selection { background: rgba(227, 168, 87, 0.32); }
+
+    /* ---- header ---- */
+    header {
+      -webkit-app-region: drag;
+      padding: 44px 28px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .wordmark {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin: 0 0 4px;
+    }
+    .tagline {
+      margin: 0;
+      color: var(--text-2);
+      font-size: 12px;
+      letter-spacing: -0.005em;
+    }
+
+    /* the one authored moment: the latch engages when watching begins */
+    #logo .knob {
+      transition: transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    body[data-status='connected'] #logo .knob { transform: translateX(15px); }
+    body[data-status='reconnecting'] #logo .knob { transform: translateX(7.5px); }
+
+    /* ---- form ---- */
+    main { flex: 1; padding: 4px 28px 0; }
+
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-size: 11px;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+      color: var(--text-2);
+    }
     input {
-      width: 100%; box-sizing: border-box; padding: 7px 9px;
-      border-radius: 6px; border: 1px solid rgba(128,128,128,0.45);
-      background: transparent; color: inherit; font-size: 13px;
+      width: 100%;
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 13px;
+      color: var(--text);
+      background: var(--panel);
+      border: 1px solid var(--hairline);
+      border-radius: 8px;
+      transition: border-color 140ms ease-out, box-shadow 140ms ease-out;
     }
-    input:focus { outline: 2px solid #4a90d9; border-color: transparent; }
-    .row { display: flex; gap: 10px; }
+    input.mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.01em;
+    }
+    input::placeholder { color: #8b8b98; }
+    input:hover { border-color: rgba(255, 255, 255, 0.16); }
+    input:focus {
+      outline: none;
+      border-color: var(--brass-deep);
+      box-shadow: 0 0 0 3px rgba(227, 168, 87, 0.22);
+    }
+
+    .row { display: flex; gap: 12px; }
     .row > div { flex: 1; }
-    button {
-      margin-top: 20px; width: 100%; padding: 9px;
-      border-radius: 7px; border: none; background: #4a90d9; color: white;
-      font-size: 13px; font-weight: 600; cursor: pointer;
+
+    .help {
+      margin: 6px 0 0;
+      font-size: 11.5px;
+      color: var(--text-2);
+      line-height: 1.5;
     }
-    button:disabled { opacity: 0.5; cursor: default; }
-    #status { margin-top: 14px; text-align: center; opacity: 0.75; min-height: 1.2em; }
-    a { color: #4a90d9; }
+    .help a {
+      color: var(--brass);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: rgba(227, 168, 87, 0.45);
+      cursor: pointer;
+    }
+    .help a:hover { text-decoration-color: var(--brass); }
+
+    /* ---- action ---- */
+    button {
+      width: 100%;
+      margin-top: 22px;
+      padding: 9px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: -0.005em;
+      color: var(--brass-ink);
+      background: linear-gradient(to bottom, #ecb264, var(--brass-deep));
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      transition: filter 120ms ease-out, transform 120ms ease-out;
+    }
+    button:hover { filter: brightness(1.07); }
+    button:active { transform: translateY(0.5px); filter: brightness(0.97); }
+    button:disabled { opacity: 0.55; cursor: default; filter: none; }
+    button:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(227, 168, 87, 0.35), 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ---- status ---- */
+    footer {
+      margin-top: 24px;
+      padding: 12px 28px;
+      border-top: 1px solid var(--hairline);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-2);
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #6d6d7a;
+      transition: background 300ms ease-out;
+    }
+    body[data-status='connected'] .dot { background: var(--brass); }
+    body[data-status='error'] .dot { background: var(--error); }
+    body[data-status='reconnecting'] .dot {
+      background: var(--brass);
+      animation: breathe 1.6s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      50% { opacity: 0.35; }
+    }
+    body[data-status='error'] footer { color: var(--error); }
   </style>
 </head>
-<body>
-  <h1>Snib</h1>
-  <p class="hint">
-    Snib watches one mailbox and hands you verification codes the moment they
-    arrive. Everything runs on this Mac. For Gmail, create an
-    <strong>app password</strong> at myaccount.google.com/apppasswords
-    (requires 2-step verification).
-  </p>
-
-  <label for="address">Email address</label>
-  <input id="address" type="email" placeholder="you@gmail.com" autocomplete="off" />
-
-  <label for="password">App password</label>
-  <input id="password" type="password" placeholder="16-character app password" autocomplete="off" />
-
-  <div class="row">
+<body data-status="off">
+  <header>
+    <svg id="logo" width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <defs>
+        <linearGradient id="plate" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#2c2c34" />
+          <stop offset="1" stop-color="#1b1b21" />
+        </linearGradient>
+        <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f0bc72" />
+          <stop offset="1" stop-color="#c98f3f" />
+        </linearGradient>
+      </defs>
+      <rect x="1" y="1" width="42" height="42" rx="11" fill="url(#plate)"
+            stroke="rgba(255,255,255,0.10)" stroke-width="1" />
+      <rect x="9.5" y="18.5" width="25" height="10" rx="5"
+            fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+      <circle class="knob" cx="14.5" cy="23.5" r="4.6" fill="url(#brass)" />
+    </svg>
     <div>
-      <label for="host">IMAP host</label>
-      <input id="host" value="imap.gmail.com" />
+      <h1 class="wordmark">Snib</h1>
+      <p class="tagline">Codes land the moment they arrive.</p>
     </div>
-    <div>
-      <label for="mailbox">Mailbox</label>
-      <input id="mailbox" value="INBOX" />
-    </div>
-  </div>
+  </header>
 
-  <button id="save">Save and start watching</button>
-  <div id="status"></div>
+  <main>
+    <label for="address">Email address</label>
+    <input id="address" type="email" placeholder="you@gmail.com" autocomplete="off" spellcheck="false" />
+
+    <label for="password">App password</label>
+    <input id="password" class="mono" type="password" placeholder="xxxx xxxx xxxx xxxx" autocomplete="off" />
+    <p class="help">
+      Snib signs in with a 16-character app password, revocable on its own.
+      <a id="help-link">Create one in your Google account</a> (needs 2-step verification).
+    </p>
+
+    <div class="row">
+      <div>
+        <label for="host">IMAP host</label>
+        <input id="host" class="mono" value="imap.gmail.com" spellcheck="false" />
+      </div>
+      <div>
+        <label for="mailbox">Mailbox</label>
+        <input id="mailbox" class="mono" value="INBOX" spellcheck="false" />
+      </div>
+    </div>
+
+    <button id="save">Save and start watching</button>
+  </main>
+
+  <footer>
+    <span class="dot"></span>
+    <span id="status-label">Not watching yet.</span>
+  </footer>
 
   <script src="settings.js"></script>
 </body>
