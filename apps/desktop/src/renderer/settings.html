@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'self'" />
+  <title>Snib Settings</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body {
+      font-family: -apple-system, system-ui, sans-serif;
+      margin: 0; padding: 24px 28px;
+      font-size: 13px;
+    }
+    h1 { font-size: 16px; margin: 0 0 4px; }
+    p.hint { margin: 0 0 18px; opacity: 0.65; line-height: 1.45; }
+    label { display: block; margin: 12px 0 4px; font-weight: 600; }
+    input {
+      width: 100%; box-sizing: border-box; padding: 7px 9px;
+      border-radius: 6px; border: 1px solid rgba(128,128,128,0.45);
+      background: transparent; color: inherit; font-size: 13px;
+    }
+    input:focus { outline: 2px solid #4a90d9; border-color: transparent; }
+    .row { display: flex; gap: 10px; }
+    .row > div { flex: 1; }
+    button {
+      margin-top: 20px; width: 100%; padding: 9px;
+      border-radius: 7px; border: none; background: #4a90d9; color: white;
+      font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    button:disabled { opacity: 0.5; cursor: default; }
+    #status { margin-top: 14px; text-align: center; opacity: 0.75; min-height: 1.2em; }
+    a { color: #4a90d9; }
+  </style>
+</head>
+<body>
+  <h1>Snib</h1>
+  <p class="hint">
+    Snib watches one mailbox and hands you verification codes the moment they
+    arrive. Everything runs on this Mac. For Gmail, create an
+    <strong>app password</strong> at myaccount.google.com/apppasswords
+    (requires 2-step verification).
+  </p>
+
+  <label for="address">Email address</label>
+  <input id="address" type="email" placeholder="you@gmail.com" autocomplete="off" />
+
+  <label for="password">App password</label>
+  <input id="password" type="password" placeholder="16-character app password" autocomplete="off" />
+
+  <div class="row">
+    <div>
+      <label for="host">IMAP host</label>
+      <input id="host" value="imap.gmail.com" />
+    </div>
+    <div>
+      <label for="mailbox">Mailbox</label>
+      <input id="mailbox" value="INBOX" />
+    </div>
+  </div>
+
+  <button id="save">Save and start watching</button>
+  <div id="status"></div>
+
+  <script src="settings.js"></script>
+</body>
+</html>
