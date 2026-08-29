@@ -1,0 +1,17 @@
+node_modules/
+dist/
+out/
+*.log
+.DS_Store
+.env
+.env.*
+
+# Real credentials must never enter the repo. Fixture .eml files are
+# sanitized copies, see docs/ARCHITECTURE.md testing section.
+
+# Local agent instructions, not part of the project
+CLAUDE.md
+
+# Never committed: private plans and local notes
+private/
+.remember/
