@@ -30,8 +30,10 @@ Email only. Snib does not read text messages, WhatsApp, or any other channel. Ap
 
 ## Status
 
-Phase 0, the extraction spike. The core pipeline and its corpus tests exist,
-and the spike CLI is ready for a live IMAP run. Start with the documents below:
+Phase 1 in progress. The extraction core is corpus-tested, and the macOS tray
+app exists: onboarding, IMAP IDLE watching, clipboard and notification
+delivery. Run it with `pnpm --filter @snib/desktop start`. Auto-type, cleanup,
+and a signed build are Phase 2. Start with the documents below:
 
 | Document | What it covers |
 |---|---|
