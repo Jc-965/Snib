@@ -13,11 +13,11 @@ Snib reads email and nothing else, permanently.
 ## Why
 
 - SMS is already served: Apple natively, 2FHey for cross-browser on Mac. Email is where the gap is (Apple Mail dependency, magic links unhandled, Windows uncovered).
-- Reading the Messages database on macOS requires Full Disk Access, a far scarier permission than an IMAP login the user explicitly provides.
-- One source keeps the trust story one sentence long: "it connects to the inbox you gave it and nothing else."
+- Reading the Messages database on macOS requires Full Disk Access, a much broader permission than an IMAP login that the user provides.
+- With one source, the privacy promise is easy to state and check: Snib connects to the inbox you gave it and to nothing else.
 - Every additional source multiplies platform-specific code for the smallest part of the product's value.
 
 ## Consequences
 
-- Users still need Apple's or 2FHey's SMS handling alongside Snib. That is fine, they compose.
-- The name, docs, and onboarding can all promise the narrow scope, which is a selling point rather than a limitation.
+- Users still need Apple's or 2FHey's SMS handling alongside Snib. The tools work side by side.
+- The documentation and the setup can state the narrow scope clearly.

@@ -1,10 +1,10 @@
-// Stage weights and thresholds are data, not code: tuning is a config edit
-// plus a corpus run, not a refactor (docs/ARCHITECTURE.md).
+// Limits for the extraction pipeline. The signal weights are in score.ts. After changing either,
+// run the corpus tests to see the effect on precision and recall.
 
 export interface ExtractionConfig {
-  /** Deliver only above this confidence. */
+  /** Deliver only at or above this confidence. */
   threshold: number
-  /** Messages older than this are startup backlog, never delivered. */
+  /** Older messages are ignored, so mail that arrived while the Mac was asleep causes no late notifications. */
   maxAgeMinutes: number
 }
 

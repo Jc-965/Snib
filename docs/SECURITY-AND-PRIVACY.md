@@ -1,42 +1,62 @@
 # Security and privacy
 
-An app that reads your entire inbox to find six digits is a large trust ask. This document is the trust story: what Snib can see, what it stores, and what it will never do. Every claim here is a design constraint, not marketing.
+Snib needs access to your inbox to find sign-in codes. This document describes what it reads, what
+it stores, and which risks remain.
 
-## Principles
+## What Snib does with your email
 
-1. **Local only.** Mail is fetched from your mail server to your machine and processed there. No Snib server exists. The only network connections are to your own mail provider (and, only if you explicitly enable the LLM fallback, to the model provider you configure).
-2. **Read the minimum.** Snib fetches headers and bodies of new messages in the watched mailbox. It never fetches attachments, never scans history beyond the reconnect catch-up window, and never touches other mailboxes.
-3. **Store the minimum.** Message bodies are processed in memory and dropped. The only persisted things are configuration, credentials (encrypted), and a small recent-payloads list (codes expire from it after minutes).
-4. **Precision protects privacy too.** A misfire that copies a bank balance to the clipboard is both a correctness bug and a privacy bug. The confidence gate exists for both reasons.
+1. **It runs on your Mac.** Snib connects only to the mail server that you enter in its settings.
+   There is no Snib server, and the app has no analytics.
+2. **It reads new messages in one mailbox.** Snib downloads each new message in full, including
+   attachments, because the mail server sends them as one piece. It keeps the message in memory while
+   it searches the text, and then discards it. Attachments are never opened or saved.
+3. **It doesn't change your mail.** Snib does not send, move, or delete anything.
+4. **It doesn't show your mail.** Messages are searched as text. No window displays their contents,
+   and nothing in them is executed.
 
-## Credentials
+After a lost connection, Snib also downloads the messages that arrived in the meantime. It ignores
+every message that is older than ten minutes.
 
-- v1 uses a Gmail **app password**: a 16-character password Google issues for one app, revocable on its own, requiring 2-step verification on the account. It grants IMAP access only to whoever holds it, so it is stored encrypted via Electron `safeStorage` (Keychain-backed on macOS, DPAPI on Windows) and never written to config, logs, or crash reports.
-- The Gmail API adapter (later) uses OAuth with the narrowest workable scope, `gmail.readonly`, plus `gmail.modify` only if the user turns on cleanup (archiving needs write access). Scopes are requested when the feature is enabled, not up front.
+## What is stored
 
-## Threat model
+Both files are in `~/Library/Application Support/Snib/`.
 
-| Threat | Answer |
+| File | Contents |
 |---|---|
-| Snib's author reads your mail | Impossible by architecture: no server, open source, network egress limited to your mail host |
-| Malware on the machine reads the clipboard | Real macOS/Windows limitation: the clipboard is readable by any app. Mitigations: clipboard restore after 2 minutes, an auto-type-only mode that skips the clipboard entirely, and the code notification display being optional |
-| Laptop stolen while unlocked | Recent-payloads list holds only expired codes within minutes, credentials are OS-encrypted at rest |
-| Config file exfiltrated | Contains no secrets by design |
-| Malicious email crafted to exploit the parser | Bodies are parsed by mailparser, never rendered, never executed. No webview ever displays mail content |
-| A code email itself is a phishing lure | Snib only surfaces what arrived, same as the inbox would. Magic-link delivery shows the destination domain in the notification so the user sees where the click goes |
+| `config.json` | Your email address, the server name, and the mailbox name |
+| `creds.enc` | Your app password, encrypted with Electron's `safeStorage`. The key is in the macOS Keychain |
 
-## Permissions the app asks for, and when
+Snib writes no log file. It doesn't store messages, codes, or links.
 
-| Permission | When asked | Why |
+To remove Snib's data, quit the app, delete that folder, and revoke the app password in your
+[Google account](https://myaccount.google.com/apppasswords) or with your mail provider.
+
+## App passwords
+
+An app password gives access to your mail without your normal password, and you can revoke it
+separately. It isn't limited to reading, so anyone who obtains it could also change or send mail.
+Use a separate app password for Snib and revoke it when you stop using the app.
+
+## Risks and protections
+
+| Risk | What Snib does | What remains |
 |---|---|---|
-| Notifications | first run | the entire product surface |
-| Login item | first run, declinable | useless if not running |
-| Accessibility (macOS) | only when the user enables auto-type | posting keystrokes requires it, and it is a powerful permission, so it stays opt-in |
+| Another app reads the clipboard | Copies only results with a high score | The code stays on the clipboard until you copy something else |
+| Someone sees your screen | Nothing | The notification shows the code. Turn off notification previews in System Settings before you share your screen |
+| The settings file is copied | Keeps the password in a separate, encrypted file | The file shows your email address and mail server |
+| An email contains harmful content | Never displays or runs it, and accepts only `http` and `https` links | A flaw in the email parser could still be used against Snib |
+| A phishing email contains a sign-in link | Shows the link's domain and opens it only when you click | Snib cannot tell whether the domain is trustworthy, so check it before you click |
 
-## Logging policy
+## Permissions
 
-Local log file, rotated, no message bodies, no subjects, no codes, no addresses beyond the account's own. A log line looks like: `msg uid=4812 prefilter=pass candidates=2 top=0.91 delivered=code`. Enough to debug a miss with the user's cooperation, useless to an attacker.
+| Permission | Why |
+|---|---|
+| Notifications | To tell you that a code or link has arrived |
+| Login item, optional | To start Snib when you log in |
 
-## Cleanup and the deleted-mail question
+Snib doesn't need Accessibility, Full Disk Access, or access to Apple Mail.
 
-Auto-archiving code emails (Phase 2) is off by default and archives rather than deletes, so nothing is ever destroyed. Apple's equivalent feature auto-deletes, which is bolder than a third-party app should be.
+## Reporting a problem
+
+If you find a security problem, please report it privately through **Security > Report a
+vulnerability** on GitHub. Do not include real emails, codes, or passwords.

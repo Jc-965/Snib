@@ -1,6 +1,4 @@
-// Ports the core owns. Adapters implement them (docs/ARCHITECTURE.md).
-// Phase 2 ports (MessageActions, AutoTyper) arrive with the features that
-// need them.
+// Interfaces between the core and the outside world. Adapters implement them (docs/ARCHITECTURE.md).
 import type { Message } from '../model/index.js'
 
 export type MailStatus = 'connected' | 'reconnecting' | 'error'

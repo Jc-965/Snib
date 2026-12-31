@@ -1,5 +1,5 @@
-// The Electron shell. Thin on purpose (ADR-0002 escape hatch): tray, settings
-// window, safeStorage, and port adapters. All logic lives in @snib/core.
+// The Electron shell: tray, settings window, and the adapters for the clipboard, notifications, and
+// links. The extraction logic is in @snib/core, so the shell can be replaced (see ADR-0002).
 import { join } from 'node:path'
 import {
   BrowserWindow,
@@ -117,7 +117,7 @@ async function startWatching(): Promise<void> {
   engine.onStatus((s) => {
     setStatus(s)
     if (s === 'error') {
-      // Auth failure is the one loud error: nothing works until fixed.
+      // A rejected password needs the user's attention. Every other problem only changes the tray icon.
       const n = new Notification({
         title: 'Snib can’t sign in to your inbox',
         body: 'The app password was rejected. Click to open settings.',
@@ -176,6 +176,6 @@ void app.whenReady().then(async () => {
   if (status === 'off') openSettings() // first run: nothing configured yet
 })
 
-// Tray apps live on with every window closed.
+// Closing the settings window must not quit a tray app.
 app.on('window-all-closed', () => undefined)
 app.on('before-quit', () => void engine?.stop().catch(() => undefined))

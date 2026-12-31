@@ -1,7 +1,7 @@
-// Phase 0 smoke test: does an unsigned Electron dev build post a macOS
-// notification at all? Run `pnpm --filter @snib/notify-smoke start` and watch
-// the top-right corner of the screen. The 'show' event alone is not proof:
-// macOS can fire it and still suppress the banner, so human eyes decide.
+// Checks whether an unsigned Electron build can show macOS notifications. Run
+// `pnpm --filter @snib/notify-smoke start` and watch the top-right corner of
+// the screen. macOS can report the 'show' event without displaying anything,
+// so the result has to be checked by eye.
 const { app, Notification } = require('electron')
 
 app.whenReady().then(() => {

@@ -1,7 +1,7 @@
 // MailSource adapter: imapflow + mailparser → Message. Owns reconnection with
 // backoff and catch-up after gaps (fetch UIDs above the last one seen), per
-// ADR-0003. IDLE connections drop on sleep and network changes; that is
-// normal life, not an error.
+// ADR-0003. IDLE connections drop whenever the computer sleeps or changes
+// networks, so a closed connection leads to a new attempt and not to an error.
 import { ImapFlow } from 'imapflow'
 import { simpleParser } from 'mailparser'
 import type { MailSource, MailStatus, Message } from '@snib/core'

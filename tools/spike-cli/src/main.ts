@@ -1,4 +1,4 @@
-// Phase 0 throwaway: IMAP IDLE to console. Proves live extraction end to end.
+// Watches an inbox from the terminal and prints what Snib would deliver, without the desktop app.
 //
 // Usage:
 //   SNIB_EMAIL=you@gmail.com SNIB_PASSWORD='app password' pnpm --filter @snib/spike-cli start

@@ -1,5 +1,5 @@
-// Stage 4: sum weighted signals into confidence 0..1. Precision beats recall:
-// every negative signal outweighs any single positive one.
+// Stage 4: add up weighted signals to a confidence from 0 to 1. A wrong delivery is worse than a
+// missed one, so most negative signals weigh more than any positive one.
 import type { Candidate } from '../model/index.js'
 import type { CodeCandidate, LinkCandidate } from './candidates.js'
 

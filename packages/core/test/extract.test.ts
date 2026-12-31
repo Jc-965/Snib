@@ -1,6 +1,6 @@
 // Corpus-driven precision/recall tests. Every .eml fixture carries an expected
 // outcome in expected.json. The build fails if precision drops below 99% or
-// recall below 90% (docs/PROJECT_PLAN and ARCHITECTURE testing strategy).
+// recall below 90% (docs/ARCHITECTURE.md, Testing).
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { simpleParser } from 'mailparser'

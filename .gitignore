@@ -6,8 +6,7 @@ out/
 .env
 .env.*
 
-# Real credentials must never enter the repo. Fixture .eml files are
-# sanitized copies, see docs/ARCHITECTURE.md testing section.
+# Test emails in packages/core/test/fixtures are written samples. Never commit real mail.
 
 # Local agent instructions, not part of the project
 CLAUDE.md
