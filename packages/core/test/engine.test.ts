@@ -124,6 +124,18 @@ describe('engine', () => {
     expect(r.notifications).toEqual([])
   })
 
+  it('uses the threshold it was given', async () => {
+    const source = new FakeMailSource()
+    const r = recorders()
+    const engine = createEngine(source, r.ports, { threshold: 1.1, maxAgeMinutes: 10 })
+    await engine.start()
+
+    source.emit(fixtureMessage())
+    await engine.idle()
+
+    expect(r.clipboard).toEqual([])
+  })
+
   it('keeps watching after one message extraction throws', async () => {
     const source = new FakeMailSource()
     const r = recorders()

@@ -35,7 +35,7 @@ export function createEngine(
   function handle(message: Message): void {
     let payload
     try {
-      payload = deliverable(extract(message, config))
+      payload = deliverable(extract(message, config), config)
     } catch {
       // One weird email must not kill the watcher. Drop it.
       return
