@@ -3,10 +3,10 @@
 const $ = (id) => document.getElementById(id)
 
 const LABELS = {
-  connected: 'Watching your inbox.',
+  connected: 'Connected',
   reconnecting: 'Connecting…',
-  error: 'Sign-in failed. Check the address and app password.',
-  off: 'Not watching yet.',
+  error: 'Couldn’t sign in. Check your email and app password.',
+  off: 'Not connected',
 }
 
 function showStatus(status) {
@@ -19,7 +19,7 @@ async function init() {
   $('address').value = config.address
   $('host').value = config.host
   $('mailbox').value = config.mailbox
-  if (config.hasPassword) $('password').placeholder = 'saved · leave blank to keep'
+  if (config.hasPassword) $('password').placeholder = 'Password saved. Leave blank to keep it.'
   showStatus(config.status)
   window.snib.onStatus(showStatus)
 }
@@ -36,9 +36,9 @@ async function save() {
     mailbox: $('mailbox').value,
   })
   $('password').value = ''
-  $('password').placeholder = 'saved · leave blank to keep'
+  $('password').placeholder = 'Password saved. Leave blank to keep it.'
   button.disabled = false
-  button.textContent = 'Save and start watching'
+  button.textContent = 'Save and connect'
 }
 
 $('save').addEventListener('click', save)

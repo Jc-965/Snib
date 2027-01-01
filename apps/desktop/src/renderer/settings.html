@@ -207,7 +207,7 @@
     </svg>
     <div>
       <h1 class="wordmark">Snib</h1>
-      <p class="tagline">Codes land the moment they arrive.</p>
+      <p class="tagline">Verification codes, copied automatically.</p>
     </div>
   </header>
 
@@ -218,8 +218,11 @@
     <label for="password">App password</label>
     <input id="password" class="mono" type="password" placeholder="xxxx xxxx xxxx xxxx" autocomplete="off" />
     <p class="help">
-      Snib signs in with a 16-character app password, revocable on its own.
-      <a id="help-link">Create one in your Google account</a> (needs 2-step verification).
+      For Gmail, use a dedicated app password for Snib. You can revoke it without changing your
+      regular password. <a id="help-link">Create a Google app password</a>. Requires 2-Step Verification.
+    </p>
+    <p class="help">
+      For other providers, use their app password and IMAP host.
     </p>
 
     <div class="row">
@@ -233,12 +236,12 @@
       </div>
     </div>
 
-    <button id="save">Save and start watching</button>
+    <button id="save">Save and connect</button>
   </main>
 
   <footer>
     <span class="dot"></span>
-    <span id="status-label">Not watching yet.</span>
+    <span id="status-label">Not connected</span>
   </footer>
 
   <script src="settings.js"></script>

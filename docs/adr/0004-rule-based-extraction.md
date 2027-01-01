@@ -1,10 +1,10 @@
-# ADR-0004: Find codes with fixed rules
+# ADR-0004: Deterministic, rule-based extraction
 
 Status: accepted, 2026-08-28
 
 ## Context
 
-Finding the code in an email could be done with rules (regex plus scoring heuristics) or by asking a language model. Models handle weird formats gracefully but are slow, cost money, and would ship inbox content to a third party.
+Finding the code in an email could be done with rules (regex plus scoring heuristics) or by asking a language model. Models handle unusual formats well, but they are slower, cost money, and would send inbox content to a third party.
 
 ## Decision
 

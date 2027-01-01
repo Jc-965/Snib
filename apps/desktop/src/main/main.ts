@@ -35,10 +35,10 @@ function setStatus(next: MailStatus | 'off'): void {
 }
 
 const STATUS_LABEL: Record<MailStatus | 'off', string> = {
-  connected: 'Watching inbox',
+  connected: 'Connected',
   reconnecting: 'Reconnecting…',
-  error: 'Sign-in failed, check settings',
-  off: 'Not configured',
+  error: 'Couldn’t sign in. Check your account settings.',
+  off: 'Not connected. Set up your account.',
 }
 
 function buildMenu(): Menu {

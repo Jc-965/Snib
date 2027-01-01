@@ -4,7 +4,7 @@
 
 # Snib
 
-**A Mac menu bar app that copies sign-in codes from your email as soon as they arrive.**
+**A macOS menu bar app that automatically copies email verification codes and notifies you about sign-in links.**
 
 [Getting started](#getting-started) · [How it works](#how-it-works) · [Privacy](#privacy) · [Architecture](docs/ARCHITECTURE.md)
 
@@ -12,14 +12,12 @@
 
 </div>
 
-When a website emails you a verification code, Snib copies it to your clipboard and shows a
-notification. You paste the code without opening your inbox. If the email has a sign-in link
-instead, clicking the notification opens it in your browser.
+Snib automatically detects verification codes in incoming emails, copies them to your clipboard,
+and sends a notification so you can sign in without opening your inbox. If an email contains a
+sign-in link instead, click the notification to open the link in your browser.
 
-Snib runs on your Mac and connects only to your own mail server. It works with Gmail and with
-other providers that support IMAP and app passwords.
-
-A snib is the small catch on a door lock.
+Snib runs entirely on your Mac and connects only to your mail server. It works with Gmail and is
+designed for any provider that supports IMAP and app passwords.
 
 ## What you see
 
@@ -29,7 +27,7 @@ A snib is the small catch on a door lock.
 | A sign-in link from Slack | Waits for your click, then opens the link | **Sign-in link from Slack:** Click to open myteam.slack.com |
 | A bank statement, invoice, or delivery update | Nothing | None |
 
-The menu bar icon shows whether Snib is watching your inbox, reconnecting, or unable to sign in.
+The menu bar icon shows whether Snib is connected, reconnecting, unable to sign in, or not set up yet.
 
 ## Getting started
 
@@ -48,17 +46,17 @@ pnpm install
 pnpm --filter @snib/desktop start
 ```
 
-The settings window opens on the first start. Enter these values:
+The settings window opens the first time you start Snib. Enter your account details:
 
 | Setting | Value | Default |
 |---|---|---|
-| Email address | The account to watch | None |
-| App password | The password you created for Snib, not your normal password | None |
+| Email address | The account to monitor | None |
+| App password | An app password created for Snib, not your regular password | None |
 | IMAP host | Your provider's mail server | `imap.gmail.com` |
-| Mailbox | The folder to watch | `INBOX` |
+| Mailbox | The folder to monitor | `INBOX` |
 
-macOS asks whether Snib may show notifications. To start Snib automatically, choose **Launch at
-Login** in its menu.
+Allow notifications when macOS asks. To start Snib automatically, select **Launch at Login** in its
+menu.
 
 ## How it works
 
@@ -66,55 +64,59 @@ Login** in its menu.
 flowchart LR
     M[Mail server] -- new email --> F{Recent, and mentions<br>a code or sign-in?}
     F -- no --> N[Do nothing]
-    F -- yes --> C[Find possible codes<br>and links]
-    C --> S[Score each one]
-    S --> G{0.8 or higher?}
+    F -- yes --> C[Extract candidate<br>codes and links]
+    C --> S[Score each candidate]
+    S --> G{Best score<br>0.8 or higher?}
     G -- no --> N
     G -- code --> P[Copy and notify]
     G -- link --> L[Notify and wait<br>for a click]
 ```
 
-Snib keeps a connection to your mail server open with IMAP IDLE, so the server announces new mail
-right away. It ignores messages that are older than ten minutes, such as mail that arrived while
-your Mac was asleep.
+Snib maintains a persistent IMAP IDLE connection to receive new-mail notifications without
+periodically polling your inbox. Messages more than ten minutes old are ignored, so older mail that
+accumulated while your Mac was asleep does not trigger late notifications.
 
-The email is searched with fixed rules. Every possible code gets a score between 0 and 1, and only
-the best one is used if it reaches 0.8. A wrong code on your clipboard is worse than a missed one,
-so words such as "invoice" or "tracking" lower the score more than any single clue raises it.
+Snib uses deterministic extraction and weighted heuristics to score verification-code candidates.
+The highest-scoring candidate is accepted only if its score meets the 0.8 threshold.
 
-These are two of the test emails:
+The extraction rules prioritize precision over recall. Context associated with invoices, tracking
+numbers, and other unrelated numeric identifiers carries substantial negative weight to reduce false
+positives. An invoice or order-tracking context subtracts 0.50, which is more than any single
+positive signal adds.
 
-| Clue | GitHub: "Verification code: 481952" | Bank: "account ending 4482" |
+The following table shows how two of the test emails are scored:
+
+| Signal | GitHub: "Verification code: 481952" | Bank: "account ending 4482" |
 |---|---|---|
-| Near a word such as "code" or "sign in" | +0.35 | +0.35 |
-| Directly beside such a word | +0.15 | |
+| Within 60 characters of a keyword such as "code" | +0.35 | +0.35 |
+| Within 30 characters of a keyword | +0.15 | |
 | Number of digits | +0.15 | +0.05 |
-| The subject mentions a code or sign-in | +0.15 | |
-| Large or bold in the email | +0.25 | |
-| The only possible code | +0.10 | +0.10 |
-| Near words about money | | −0.50 |
+| Keyword in the subject line | +0.15 | |
+| Large or bold text | +0.25 | |
+| Only candidate in the email | +0.10 | +0.10 |
+| Billing or payment context | | −0.50 |
 | Near "ending" or "last 4" | | −0.30 |
-| **Score, limited to 0 to 1** | **1.0: copied** | **0: ignored** |
+| **Total, clamped to the range 0 to 1** | **1.0: copied** | **0: ignored** |
 
 ## Privacy
 
-- Your email is processed in memory on your Mac and is not saved. Snib has no server and no
+- Emails are processed in memory on your Mac and are never saved. Snib has no backend server and no
   analytics.
 - Your app password is encrypted with a key from the macOS Keychain.
-- Snib only reads the mailbox that you choose. It doesn't change, move, or delete any mail.
-- A copied code stays on the clipboard until you copy something else. Other apps can read the
-  clipboard while it is there.
+- Snib reads only the mailbox you choose. It doesn't modify, move, or delete any mail.
+- A copied code stays on the clipboard, where other apps can read it, until you copy something else.
 
-[docs/SECURITY-AND-PRIVACY.md](docs/SECURITY-AND-PRIVACY.md) describes what is stored and where the
-limits are.
+[docs/SECURITY-AND-PRIVACY.md](docs/SECURITY-AND-PRIVACY.md) explains what Snib stores and which risks
+remain.
 
 ## Limitations
 
-- Snib is an early version for macOS. There is no signed download yet, and it hasn't been tested on
+- Snib is in early development. There is no signed download yet, and it hasn't been tested on
   Windows or Linux.
-- It watches one mailbox of one account.
-- It reads email only. Codes from text messages and authenticator apps are not supported.
-- Unusual code formats can be missed. You will still find those codes in your inbox.
+- It has been tested only with Gmail. Other providers must support IMAP over TLS on port 993.
+- It monitors one mailbox in one account.
+- It supports email only, not codes from text messages or authenticator apps.
+- Codes in unusual formats may not be detected. They remain available in your inbox.
 
 ## Testing
 
@@ -122,32 +124,33 @@ limits are.
 pnpm test
 ```
 
-The main test runs the rules on 54 sample emails: 26 with a code, 8 with a sign-in link, and 20 that
-must be ignored, such as invoices, tracking numbers, and calendar invitations. It fails if precision
-falls below 99% or recall below 90%.
+The extraction tests cover 54 email fixtures: 26 with a verification code, 8 with a sign-in link, and
+20 that must be ignored, such as invoices, tracking numbers, and calendar invitations. The suite fails
+if precision falls below 99% or recall falls below 90%.
 
-All 54 currently give the right result. The rules were tuned on these same samples, so this protects
-against regressions and doesn't measure accuracy on real mail. If Snib gets an email wrong, add a
-sample with the same structure and invented contents before changing a rule.
+The current rules correctly classify all 54 test fixtures. Because the rules were tuned on these same
+fixtures, the result guards against regressions but does not measure accuracy on real-world email. If
+Snib misclassifies an email, add a fixture with the same structure and fictional content before
+changing a rule.
 
 ## Project structure
 
 ```
 Snib/
 ├── packages/
-│   ├── core/             Rules, scoring, and delivery logic, without network or Electron code
-│   │   └── test/         Tests and the 54 sample emails
-│   └── adapters-node/    IMAP connection, reconnecting, and email parsing
+│   ├── core/             Extraction, scoring, and delivery logic, independent of IMAP and Electron
+│   │   └── test/         Unit tests and the 54 email fixtures
+│   └── adapters-node/    IMAP connection, reconnection, and email parsing
 ├── apps/
 │   └── desktop/          Electron app: menu bar icon, settings, clipboard, notifications
 ├── tools/
-│   ├── spike-cli/        Watches an inbox from the terminal
+│   ├── spike-cli/        Monitors an inbox from the terminal
 │   └── notify-smoke/     Checks whether macOS shows notifications from a development build
 └── docs/                 Architecture, privacy, and decision records
 ```
 
-[CONTEXT.md](CONTEXT.md) defines the terms used in the code, and [docs/adr/](docs/adr/) records the
-main design decisions with their alternatives.
+[CONTEXT.md](CONTEXT.md) defines the terminology used in the code, and [docs/adr/](docs/adr/) records
+the main design decisions and the alternatives considered.
 
 ## License
 

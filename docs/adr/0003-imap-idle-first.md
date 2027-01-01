@@ -4,7 +4,7 @@ Status: accepted, 2026-08-28
 
 ## Context
 
-Two ways to see new Gmail fast: the Gmail REST API with push notifications (requires a Google Cloud project, OAuth consent screen, and a Pub/Sub push endpoint), or IMAP with the IDLE extension (the server holds the connection open and announces new mail immediately). Snib should also work for non-Gmail providers.
+There are two ways to receive new Gmail messages quickly: the Gmail REST API with push notifications (requires a Google Cloud project, OAuth consent screen, and a Pub/Sub push endpoint), or IMAP with the IDLE extension (the server holds the connection open and announces new mail immediately). Snib should also work for non-Gmail providers.
 
 ## Decision
 
